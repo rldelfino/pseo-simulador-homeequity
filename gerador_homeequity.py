@@ -310,7 +310,8 @@ def _ld(dados):
 def _umami():
     if not UMAMI_ID:
         return ""
-    return '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '"></script>\n'
+    # data-domains: só conta no endereço real (localhost e *.pages.dev ficam de fora)
+    return '<script defer src="https://cloud.umami.is/script.js" data-website-id="' + UMAMI_ID + '" data-domains="' + DOMINIO.split("//", 1)[1] + '"></script>\n'
 
 
 # Navegação: poucos links no cabeçalho, tudo no menu do celular e no rodapé (em colunas).
