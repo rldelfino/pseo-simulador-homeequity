@@ -29,11 +29,18 @@
     <summary type="text">Simulador de Home Equity publicado em homeequity.datalabglobal.com, com parcela estimada, Raio-X da decisão, comparação de custo mensal entre tipos de crédito e guias sobre garantia, custos e taxas.</summary>
   </entry>
   <entry>
+    <title>Taxas médias do Banco Central de outubro de 2026</title>
+    <link href="https://homeequity.datalabglobal.com/taxas-de-referencia"/>
+    <id>tag:homeequity.datalabglobal.com,2026:taxas-2026-10</id>
+    <updated>2026-11-01T00:00:00Z</updated>
+    <summary type="text">Média das novas operações em outubro de 2026: crédito com garantia real 2,10% ao mês; crédito pessoal sem garantia 6,54% ao mês; cheque especial 7,42% ao mês; cartão de crédito rotativo 15,19% ao mês.</summary>
+  </entry>
+  <entry>
     <title>Taxas médias do Banco Central de setembro de 2026</title>
     <link href="https://homeequity.datalabglobal.com/taxas-de-referencia"/>
     <id>tag:homeequity.datalabglobal.com,2026:taxas-2026-09</id>
     <updated>2026-10-01T00:00:00Z</updated>
-    <summary type="text">Média das novas operações em setembro de 2026: crédito com garantia real 2,14% ao mês; crédito pessoal sem garantia 6,42% ao mês; cheque especial 7,53% ao mês; cartão de crédito rotativo 15,29% ao mês.</summary>
+    <summary type="text">Média das novas operações em setembro de 2026: crédito com garantia real 2,14% ao mês; crédito pessoal sem garantia 6,42% ao mês; cheque especial 7,52% ao mês; cartão de crédito rotativo 15,29% ao mês.</summary>
   </entry>
   <entry>
     <title>Taxas médias do Banco Central de agosto de 2026</title>
@@ -62,12 +69,5 @@
     <id>tag:homeequity.datalabglobal.com,2026:taxas-2026-05</id>
     <updated>2026-06-01T00:00:00Z</updated>
     <summary type="text">Média das novas operações em maio de 2026: crédito com garantia real 1,96% ao mês; crédito pessoal sem garantia 6,63% ao mês; cheque especial 7,47% ao mês; cartão de crédito rotativo 15,11% ao mês.</summary>
-  </entry>
-  <entry>
-    <title>Taxas médias do Banco Central de abril de 2026</title>
-    <link href="https://homeequity.datalabglobal.com/taxas-de-referencia"/>
-    <id>tag:homeequity.datalabglobal.com,2026:taxas-2026-04</id>
-    <updated>2026-05-01T00:00:00Z</updated>
-    <summary type="text">Média das novas operações em abril de 2026: crédito com garantia real 2,03% ao mês; crédito pessoal sem garantia 6,99% ao mês; cheque especial 7,60% ao mês; cartão de crédito rotativo 14,95% ao mês.</summary>
   </entry>
 </feed>

@@ -12,7 +12,7 @@
   var RECEBER_MIN = 50000;
   var RENDA_REFERENCIA = 0.3;
   // Referências do Banco Central (médias de mercado, não oferta): IPCA em 12 meses e taxa média de crédito com garantia real (% ao mês).
-  var REF = {"chequeAm": 7.5316195526967, "chequeMes": "set/2026", "garantiaRealAm": 2.14, "garantiaRealMes": "set/2026", "ipca12m": 4.63, "ipcaMes": "out/2026", "pessoalAm": 6.417547301774995, "pessoalMes": "set/2026", "rotativoAm": 15.294671960948625, "rotativoMes": "set/2026"};
+  var REF = {"chequeAm": 7.423046130825961, "chequeMes": "out/2026", "garantiaRealAm": 2.1, "garantiaRealMes": "out/2026", "ipca12m": 4.63, "ipcaMes": "out/2026", "pessoalAm": 6.535382641819254, "pessoalMes": "out/2026", "rotativoAm": 15.194583109308745, "rotativoMes": "out/2026"};
 
   function ipcaMensal(ipca12m) { return Math.pow(1 + ipca12m / 100, 1 / 12) - 1; }
   function taxaMensal(ipca12m, baseAm) { return (1 + (baseAm === undefined ? TAXA_PARCEIRO_AM : baseAm) / 100) * (1 + ipcaMensal(ipca12m)) - 1; }

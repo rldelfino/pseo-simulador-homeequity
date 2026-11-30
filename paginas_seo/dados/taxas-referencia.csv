@@ -44,8 +44,9 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 20741;Cheque especial;2026-05;137.25;aa
 20741;Cheque especial;2026-06;139.95;aa
 20741;Cheque especial;2026-07;137.62;aa
-20741;Cheque especial;2026-08;136.34;aa
-20741;Cheque especial;2026-09;139.02;aa
+20741;Cheque especial;2026-08;136.27;aa
+20741;Cheque especial;2026-09;138.65;aa
+20741;Cheque especial;2026-10;136.14;aa
 20742;Crédito pessoal sem garantia;2024-11;99.33;aa
 20742;Crédito pessoal sem garantia;2024-12;103.35;aa
 20742;Crédito pessoal sem garantia;2025-01;99.89;aa
@@ -69,6 +70,7 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 20742;Crédito pessoal sem garantia;2026-07;110.97;aa
 20742;Crédito pessoal sem garantia;2026-08;110.37;aa
 20742;Crédito pessoal sem garantia;2026-09;110.94;aa
+20742;Crédito pessoal sem garantia;2026-10;113.76;aa
 22022;Cartão de crédito rotativo;2024-11;445.90;aa
 22022;Cartão de crédito rotativo;2024-12;451.60;aa
 22022;Cartão de crédito rotativo;2025-01;450.74;aa
@@ -91,7 +93,8 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 22022;Cartão de crédito rotativo;2026-06;447.39;aa
 22022;Cartão de crédito rotativo;2026-07;436.10;aa
 22022;Cartão de crédito rotativo;2026-08;444.89;aa
-22022;Cartão de crédito rotativo;2026-09;451.71;aa
+22022;Cartão de crédito rotativo;2026-09;451.57;aa
+22022;Cartão de crédito rotativo;2026-10;445.99;aa
 29976;Crédito com garantia real;2025-11;2.07;am
 29976;Crédito com garantia real;2025-12;2.10;am
 29976;Crédito com garantia real;2026-01;2.10;am
@@ -103,3 +106,4 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 29976;Crédito com garantia real;2026-07;2.05;am
 29976;Crédito com garantia real;2026-08;2.09;am
 29976;Crédito com garantia real;2026-09;2.14;am
+29976;Crédito com garantia real;2026-10;2.10;am
