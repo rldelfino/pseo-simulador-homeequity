@@ -262,3 +262,11 @@ def test_privacidade_e_termos_ficam_fora_do_indice(site):
 def test_home_declara_o_simulador_como_aplicacao_web(site):
     h = _ler(site, "index.html")
     assert '"@type": "WebApplication"' in h and '"applicationCategory": "FinanceApplication"' in h and '"price": "0"' in h
+
+
+def test_umami_so_conta_no_endereco_real(site):
+    import os
+    paginas = [n for n in os.listdir(site) if n.endswith(".html") and "cloud.umami.is/script.js" in _ler(site, n)]
+    assert "index.html" in paginas
+    for n in paginas:
+        assert 'data-domains="homeequity.datalabglobal.com"' in _ler(site, n), n
