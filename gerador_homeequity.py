@@ -617,7 +617,8 @@ def gerar_site(saida=SAIDA_PADRAO, hoje=None, manifesto=None):
     titulos = {"/" + pg["slug"]: pg.get("cartao") or pg["h1"] for pg in conteudo.PAGINAS}
     titulos["/"] = "Início: o simulador"
     lista = "\n".join("- [" + titulos.get(c, c) + "](" + DOMINIO + c + ")" for c in PAGINAS_INDEXAVEIS)
-    escrever("llms.txt", _preencher(LLMS, dict(valores, LISTA=lista)))
+    outros = "\n".join("- [" + texto + "](" + url + ")" for url, texto in OUTROS_SIMULADORES)
+    escrever("llms.txt", _preencher(LLMS, dict(valores, LISTA=lista)).rstrip("\n") + "\n\n## Outros simuladores e a Datalab Global\n" + outros + "\n")
     return saida
 
 
