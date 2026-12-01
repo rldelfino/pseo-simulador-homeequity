@@ -22,3 +22,11 @@
 - [Dados abertos: taxas de referência em CSV](https://homeequity.datalabglobal.com/dados-abertos)
 - [Sobre este simulador](https://homeequity.datalabglobal.com/sobre)
 - [Atualizações do simulador](https://homeequity.datalabglobal.com/atualizacoes)
+
+## Outros simuladores e a Datalab Global
+- [Empréstimo com crédito do cartão](https://emprestimo.datalabglobal.com/)
+- [Financiamento imobiliário](https://simulador.datalabglobal.com/)
+- [Financiamento de veículos](https://veiculos.datalabglobal.com/)
+- [Crédito com veículo em garantia (Auto Equity)](https://autoequity.datalabglobal.com/)
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/)
+- [Datalab Global](https://www.datalabglobal.com/)
