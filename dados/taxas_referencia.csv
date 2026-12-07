@@ -1,5 +1,4 @@
 codigo_serie;modalidade;mes_referencia;valor;unidade
-13522;IPCA acumulado em 12 meses;2024-11;4.87;aa
 13522;IPCA acumulado em 12 meses;2024-12;4.83;aa
 13522;IPCA acumulado em 12 meses;2025-01;4.56;aa
 13522;IPCA acumulado em 12 meses;2025-02;5.06;aa
@@ -23,7 +22,6 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 13522;IPCA acumulado em 12 meses;2026-08;4.22;aa
 13522;IPCA acumulado em 12 meses;2026-09;4.58;aa
 13522;IPCA acumulado em 12 meses;2026-10;4.63;aa
-20741;Cheque especial;2024-11;138.16;aa
 20741;Cheque especial;2024-12;134.83;aa
 20741;Cheque especial;2025-01;135.54;aa
 20741;Cheque especial;2025-02;142.18;aa
@@ -47,7 +45,6 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 20741;Cheque especial;2026-08;136.27;aa
 20741;Cheque especial;2026-09;138.65;aa
 20741;Cheque especial;2026-10;136.14;aa
-20742;Crédito pessoal sem garantia;2024-11;99.33;aa
 20742;Crédito pessoal sem garantia;2024-12;103.35;aa
 20742;Crédito pessoal sem garantia;2025-01;99.89;aa
 20742;Crédito pessoal sem garantia;2025-02;106.35;aa
@@ -71,7 +68,6 @@ codigo_serie;modalidade;mes_referencia;valor;unidade
 20742;Crédito pessoal sem garantia;2026-08;110.37;aa
 20742;Crédito pessoal sem garantia;2026-09;110.94;aa
 20742;Crédito pessoal sem garantia;2026-10;113.76;aa
-22022;Cartão de crédito rotativo;2024-11;445.90;aa
 22022;Cartão de crédito rotativo;2024-12;451.60;aa
 22022;Cartão de crédito rotativo;2025-01;450.74;aa
 22022;Cartão de crédito rotativo;2025-02;455.66;aa
