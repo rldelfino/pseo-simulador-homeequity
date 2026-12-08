@@ -80,6 +80,10 @@ HEADERS = """/*
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Cópia no endereço padrão do Cloudflare (*.pages.dev) fica fora dos buscadores; o endereço oficial não muda.
+https://:projeto.pages.dev/*
+  X-Robots-Tag: noindex
 """
 
 CALCULO_JS = """/* GERADO por gerador_homeequity.py a partir de calculo.py e dados/taxas_referencia.csv. Não edite à mão.
