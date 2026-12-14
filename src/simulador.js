@@ -479,7 +479,9 @@
     }, 400);
   }
 
-  async function copiarLink() {
+  async function copiarLink(alvo) {
+    var naTela = alvo === 'q-resposta';
+    var dono = naTela ? $('dlg-confirma') : document.body; // fora do diálogo modal não dá para selecionar
     var url = enderecoDaSimulacao(true);
     var ok = false;
     try { window.history.replaceState(null, '', enderecoDaSimulacao(false)); } catch (e) { /* ignora */ }
@@ -490,15 +492,17 @@
       try {
         var t = document.createElement('textarea');
         t.value = url; t.setAttribute('readonly', ''); t.className = 'sr';
-        document.body.appendChild(t); t.select();
+        dono.appendChild(t); t.select();
         ok = document.execCommand('copy');
-        document.body.removeChild(t);
+        dono.removeChild(t);
       } catch (e) { ok = false; }
     }
-    var msg = $('msg-copiado');
+    var msg = $(naTela ? 'q-resposta' : 'msg-copiado');
     msg.textContent = ok ? 'Link copiado. Quem abrir vê esta mesma simulação.' : 'Não deu para copiar sozinho. O link já está na barra de endereço do navegador.';
-    clearTimeout(timerCopiado);
-    timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    if (!naTela) {
+      clearTimeout(timerCopiado);
+      timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    }
     evento('copiou-link', { receber: rec(), prazo: estado.anos });
   }
 
@@ -726,7 +730,7 @@
     $('range-imovel').addEventListener('input', function (e) { estado.imovel = Number(e.target.value); interagiu(); desenhar(); });
     $('range-receber').addEventListener('input', function (e) { estado.receber = Number(e.target.value); interagiu(); desenhar(); });
     ligarPrazo();
-    $('btn-copiar').addEventListener('click', copiarLink);
+    $('btn-copiar').addEventListener('click', function () { copiarLink(); });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="sistema"]'), function (rd) {
       rd.addEventListener('change', function (e) { estado.sistema = e.target.value; interagiu(); desenhar(); });
     });
@@ -773,6 +777,23 @@
       var fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       if (fora) fechar();
     });
+    // Só segue para o parceiro quem diz que pretende contratar; quem está só simulando leva o link para voltar depois.
+    var AVISOS = {
+      agora: 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      '30dias': 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      simulando: 'Sem problema. Guarde o link desta simulação e volte quando for contratar.'
+    };
+    var contadas = {};
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="quando"]'), function (rd) {
+      rd.addEventListener('change', function (e) {
+        var v = e.target.value;
+        $('q-seguir').hidden = v === 'simulando';
+        $('q-copiar').hidden = v !== 'simulando';
+        $('q-resposta').textContent = AVISOS[v];
+        if (!contadas[v]) { contadas[v] = true; evento('intencao-' + v, { prazo: estado.anos }); }
+      });
+    });
+    $('q-copiar').addEventListener('click', function () { copiarLink('q-resposta'); });
     $('a-parceiro').addEventListener('click', function () { evento('cta-parceiro', { receber: rec(), prazo: estado.anos }); });
     desenhar();
     guardarSimulacao(enderecoDaSimulacao(false));

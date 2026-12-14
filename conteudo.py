@@ -567,7 +567,7 @@ def corpo_privacidade(ctx):
              ["Nenhum dado pessoal é pedido neste site. Os valores que você digita no simulador ficam no seu navegador. Se você escrever para " + ctx["email"] +
               ", guardamos o seu e-mail e o conteúdo da mensagem para responder."]),
             ("2. Medição de uso",
-             ["Usamos o Umami, que não usa cookies e não identifica você. Ele conta visitas e alguns eventos (usar a simulação, abrir a tela de confirmação, seguir para o parceiro e copiar o link), "
+             ["Usamos o Umami, que não usa cookies e não identifica você. Ele conta visitas e alguns eventos (usar a simulação, abrir a tela de confirmação, responder quando pretende contratar, seguir para o parceiro e copiar o link), "
               "com o valor a receber e o prazo simulados. A hospedagem (Cloudflare) pode tratar o endereço IP para entregar o site e proteger contra ataques."]),
             ("3. Ao seguir para o parceiro",
              ["Ao clicar em continuar para o parceiro, você sai deste site e abre o formulário de um parceiro de crédito. Este site não envia a ele os valores da simulação. "
