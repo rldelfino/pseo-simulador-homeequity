@@ -636,3 +636,10 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
 .kp small{font-size:12px;color:var(--tx3)}
 .kpn{margin-top:8px}
 @media(max-width:700px){.kpis{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:1fr auto;align-items:center}.kp .t{grid-column:1}.kp b{grid-column:2;grid-row:1/3;font-size:22px}.kp small{grid-column:1}}
+
+/* pergunta de interesse antes de ir ao parceiro */
+dialog [hidden]{display:none}
+.quando{border:0;margin:14px 0 8px;padding:0;min-width:0}
+.quando legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg.s3 label{font-size:13px;padding:6px 4px;line-height:1.2}

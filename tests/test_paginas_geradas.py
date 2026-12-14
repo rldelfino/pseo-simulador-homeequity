@@ -276,3 +276,11 @@ def test_llms_txt_aponta_para_os_outros_simuladores(site):
     txt = _ler(site, "llms.txt")
     for url, _ in g.OUTROS_SIMULADORES:
         assert "](" + url + ")" in txt, url
+
+
+def test_parceiro_so_aparece_depois_de_dizer_quando_quer_contratar(site):
+    home = _ler(site, "index.html")
+    assert "Quando você pretende contratar?" in home
+    assert all(('id="%s"' % i) in home for i in ("q-agora", "q-mes", "q-simulando"))
+    assert '<span id="q-seguir" hidden><a class="btn" id="a-parceiro"' in home
+    assert " checked" not in re.search(r'<fieldset class="quando">.*?</fieldset>', home, re.S).group(0)
