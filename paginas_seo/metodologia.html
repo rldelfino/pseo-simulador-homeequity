@@ -26,7 +26,7 @@
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=c3aeefa99a">
 <link rel="alternate" type="application/atom+xml" title="Home Equity — Datalab Global" href="/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Metodologia: como calculamos a parcela", "description": "A conta do simulador, passo a passo, o que ela não inclui e como o Raio-X compara cenários.", "inLanguage": "pt-BR", "dateModified": "2026-11-21", "mainEntityOfPage": "https://homeequity.datalabglobal.com/metodologia", "author": {"@type": "Organization", "name": "Datalab Global"}, "publisher": {"@type": "Organization", "@id": "https://homeequity.datalabglobal.com/#organizacao", "name": "Datalab Global", "legalName": "Satori Soluções Comerciais LTDA", "taxID": "63.998.502/0001-73", "url": "https://www.datalabglobal.com/", "email": "contato@datalabglobal.com", "sameAs": ["https://huggingface.co/datalabglobal"], "founder": {"@type": "Person", "name": "Rodolfo Delfino", "sameAs": ["https://github.com/rldelfino", "https://www.kaggle.com/rodolfodelfino", "https://www.linkedin.com/in/rodolfo-leal-delfino"]}, "logo": {"@type": "ImageObject", "url": "https://homeequity.datalabglobal.com/apple-touch-icon.png", "width": 180, "height": 180}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Metodologia: como calculamos a parcela", "description": "A conta do simulador, passo a passo, o que ela não inclui e como o Raio-X compara cenários.", "inLanguage": "pt-BR", "dateModified": "2026-12-15", "mainEntityOfPage": "https://homeequity.datalabglobal.com/metodologia", "author": {"@type": "Organization", "name": "Datalab Global"}, "publisher": {"@type": "Organization", "@id": "https://homeequity.datalabglobal.com/#organizacao", "name": "Datalab Global", "legalName": "Satori Soluções Comerciais LTDA", "taxID": "63.998.502/0001-73", "url": "https://www.datalabglobal.com/", "email": "contato@datalabglobal.com", "sameAs": ["https://huggingface.co/datalabglobal"], "founder": {"@type": "Person", "name": "Rodolfo Delfino", "sameAs": ["https://github.com/rldelfino", "https://www.kaggle.com/rodolfodelfino", "https://www.linkedin.com/in/rodolfo-leal-delfino"]}, "logo": {"@type": "ImageObject", "url": "https://homeequity.datalabglobal.com/apple-touch-icon.png", "width": 180, "height": 180}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home Equity", "item": "https://homeequity.datalabglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Metodologia: como calculamos a parcela", "item": "https://homeequity.datalabglobal.com/metodologia"}]}</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="homeequity.datalabglobal.com"></script>
 </head>
@@ -49,12 +49,12 @@
 <nav class="crumb" aria-label="Você está em"><a href="/">Home Equity <span>Metodologia</span></a></nav>
 <article class="guia">
   <h1>Metodologia: como calculamos a parcela</h1>
-  <p class="meta">Atualizado em 21/11/2026 · Satori Soluções Comerciais LTDA</p>
+  <p class="meta">Atualizado em 15/12/2026 · Satori Soluções Comerciais LTDA</p>
   <div class="prose">
 <p>Em poucas linhas: o simulador calcula a parcela fixa de um empréstimo, com a taxa de referência do parceiro mais IPCA, sobre o crédito que você pediria. Aqui está cada parte da conta.</p>
 <h2>A conta</h2>
 <ol><li><b>Crédito total</b> = valor que você quer receber + saldo devedor do financiamento, se o imóvel ainda estiver financiado (o novo crédito quita esse saldo).</li><li><b>Taxa mensal</b> = (1 + 1,09%) x (1 + IPCA mensal) − 1. O IPCA mensal é o equivalente composto do IPCA de 12 meses do IBGE, via Banco Central (SGS 13522), mantido constante.</li><li><b>Parcela no Price</b> (padrão) = crédito x i / (1 − (1 + i)^−n), com i a taxa mensal e n o prazo em meses: parcela fixa.</li><li><b>Parcela no SAC</b> = crédito / n + saldo devedor x i: a amortização (crédito / n) é a mesma todo mês e a parcela cai. A primeira é crédito / n + crédito x i; a última é (crédito / n) x (1 + i).</li><li><b>Total ao final</b> = parcela x n no Price; crédito + crédito x i x (n + 1) / 2 no SAC. <b>Juros no total</b> = total − crédito.</li><li><b>Limite</b> = 60% do valor do imóvel, conforme divulgado pelo parceiro, e no máximo R$ 3 milhões de crédito por simulação (teto desta ferramenta). O saldo devedor conta para esse limite.</li></ol>
-<p>Exemplo: imóvel de R$ 800.000, receber R$ 250.000, 180 meses, taxa 1,47% ao mês. Parcela de R$ 3.966 e total de R$ 713.837.</p>
+<p>Exemplo: imóvel de R$ 800.000, receber R$ 250.000, 180 meses, taxa 1,49% ao mês. Parcela de R$ 3.999 e total de R$ 719.777.</p>
 <h2>O que a conta não inclui</h2>
 <ul><li>IOF, tarifas, avaliação do imóvel, registro em cartório e seguros (veja <a href="/custos-alem-dos-juros">custos além dos juros</a>).</li><li>Variação futura do IPCA: usamos o valor dos últimos 12 meses, parado.</li><li>Análise de crédito, valor de avaliação do imóvel e limite de cada instituição, que definem a oferta real.</li></ul>
 <h2>O Raio-X da decisão</h2>
@@ -87,12 +87,12 @@
       <nav aria-label="Outros simuladores da Datalab Global"><h2>Outros simuladores</h2><ul><li><a href="https://emprestimo.datalabglobal.com/">Empréstimo com crédito do cartão</a></li><li><a href="https://simulador.datalabglobal.com/">Financiamento imobiliário</a></li><li><a href="https://veiculos.datalabglobal.com/">Financiamento de veículos</a></li><li><a href="https://autoequity.datalabglobal.com/">Crédito com veículo em garantia (Auto Equity)</a></li><li><a href="https://condominio.datalabglobal.com/">Empréstimo para condomínios</a></li><li><a href="https://www.datalabglobal.com/">Datalab Global</a></li></ul></nav>
     </div>
     <div class="base">
-      <p>Atualizado em 21/11/2026. Taxas de referência: Banco Central e parceiro de crédito.</p>
+      <p>Atualizado em 15/12/2026. Taxas de referência: Banco Central e parceiro de crédito.</p>
       <p>Datalab Global é marca de Satori Soluções Comerciais LTDA, CNPJ 63.998.502/0001-73. Contato: <a href="mailto:contato@datalabglobal.com">contato@datalabglobal.com</a>.</p>
       <p>A simulação é uma estimativa, não é proposta de crédito. O crédito depende de análise e aprovação, sem garantia de aprovação.</p>
     </div>
   </div>
 </footer>
-<script defer src="/menu.js?v=ace11e94f9"></script>
+<script defer src="/menu.js?v=42ec8de3ac"></script>
 </body>
 </html>
