@@ -364,6 +364,8 @@ section.blk>.kicker,.band>.kicker,.split-t>.kicker{margin-bottom:6px}
 .volta{position:sticky;top:68px;z-index:20;padding:10px 0 2px;margin-bottom:-6px}
 .btn-volta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--acline);border-radius:99px;background:rgba(2,6,23,.88);backdrop-filter:blur(8px);color:var(--aclt);font-size:14px;font-weight:600;text-decoration:none}
 .btn-volta:hover{background:var(--acsoft);color:#fff}
+.btn-volta.btn-simular{background:var(--ac);border-color:var(--ac);color:var(--acink);font-weight:700}
+.btn-volta.btn-simular:hover{background:#63b6c6;color:var(--acink)}
 
 .res .ult{margin-top:2px;color:var(--aclt)}
 .regra{margin-top:16px;border:1px solid var(--ln);background:rgba(2,6,23,.35);border-radius:14px;padding:14px 16px}

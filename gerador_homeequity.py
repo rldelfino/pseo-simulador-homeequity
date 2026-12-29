@@ -495,6 +495,9 @@ def _pagina_guia(pg, valores, hoje, ctx):
     corpo = pg["corpo"](ctx)
     guia = pg.get("guia", True)
     cabecalho = _preencher(layout.GUIA_CABECALHO, dict(valores, ROTULO_PAGINA=pg.get("menu") or _rotulo(pg["slug"]), H1=pg["h1"]))
+    if pg["slug"] in ("taxas-por-banco", "taxas-de-referencia"):
+        # quem chega direto numa página de taxas ainda não simulou: o botão do alto convida, não "volta"
+        cabecalho = cabecalho.replace('class="btn-volta"', 'class="btn-volta btn-simular"').replace("← Voltar à simulação", "Simular agora →")
     if guia:
         outros = [x for x in conteudo.PAGINAS if x.get("cartao") and x["slug"] != pg["slug"]]
         i = next((k for k, x in enumerate(outros) if conteudo.PAGINAS.index(x) > conteudo.PAGINAS.index(pg)), 0)
