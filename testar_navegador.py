@@ -20,6 +20,10 @@ PORTA = 8811
 FALHAS = []
 
 
+# Os blocos 'Detalhes' da home vêm fechados; os testes abrem todos ao carregar.
+ABRIR_DETALHES = "addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.mais').forEach(d=>d.open=true))"
+
+
 def confere(nome, cond, detalhe=""):
     print(("OK    " if cond else "FALHOU") + " " + nome + (" -> " + str(detalhe) if not cond or detalhe else ""))
     if not cond:
@@ -37,6 +41,7 @@ def esperado(imovel, receber, saldo, anos):
 
 def rodar(nav, nome_nav, base, largura):
     ctx = nav.new_context(viewport={"width": largura, "height": 900})
+    ctx.add_init_script(ABRIR_DETALHES)
     pg = ctx.new_page()
     erros = []
     pg.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)

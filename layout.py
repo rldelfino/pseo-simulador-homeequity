@@ -76,8 +76,8 @@ LAYOUT = """<!doctype html>
 """
 
 HOME_MAIN = """  <section class="hero">
-    <h1>Quanto o seu imóvel pode <em>liberar?</em></h1>
-    <p>Simule a parcela e o custo total do Home Equity em segundos.</p>
+    <h1>Simulador de empréstimo com garantia de <em>imóvel</em></h1>
+    <p>Use o imóvel como garantia: veja a parcela e o custo total do empréstimo (Home Equity).</p>
     <div class="fine">Grátis · sem cadastro · estimativa, não proposta</div>
   </section>
 
@@ -197,21 +197,25 @@ HOME_MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa do parceiro conferida em 18/11/2026.</p>
 
-  <section class="band fatos" aria-label="Condições divulgadas por um parceiro de crédito">
-    <div class="fatos-g">
-      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês + IPCA, a partir de</span></div>
-      <div><b class="num">@@FATO_LTV@@</b><span>do valor do imóvel, no máximo</span></div>
-      <div><b class="num">@@FATO_PRAZO@@</b><span>de prazo, no máximo</span></div>
-      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
+  <section class="blk" aria-labelledby="t-cmpmod">
+    <h2 id="t-cmpmod">Comparação com outras modalidades</h2>
+    <p class="lead" id="cm-lead">@@D_CM_LEAD@@</p>
+    <div class="panel cmpx">
+      <div class="cmleg"><span><s class="cr"></s>O que você recebe</span><span><s class="jr2"></s>Juros pagos até o fim</span></div>
+      <div class="cmrows" id="cm-linhas"></div>
+      <div class="cmgap">
+        <div class="gv num" id="cm-gap-v">@@D_CM_GAPV@@</div>
+        <p id="cm-gap">@@D_CM_GAP@@</p>
+      </div>
     </div>
-    <p class="hint">Condições divulgadas por um parceiro de crédito. A taxa final e o limite saem da análise do pedido.</p>
+    <div class="hint" id="cm-nota">@@D_CM_NOTA@@</div>
   </section>
 
+  <p class="kicker det-t">Detalhes</p>
+  <details class="mais">
+    <summary><h2 id="t-raio">Comprometimento de renda</h2></summary>
   <section class="blk" aria-labelledby="t-raio">
     <div class="raio">
-      <div class="hd">
-        <div><div class="kicker">Raio-X da decisão</div><h2 id="t-raio">Essa parcela cabe no seu mês?</h2></div>
-      </div>
       <div class="mini-in"><label for="campo-conforto">Parcela confortável: quanto cabe por mês?</label><div class="inp"><span class="pre">R$</span><input id="campo-conforto" type="text" inputmode="numeric" autocomplete="off" value="3.000" class="num"><em>/mês</em></div></div>
       <p id="raio-texto">@@D_RAIO@@</p>
       <div class="alts" id="alts"></div>
@@ -225,12 +229,11 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint">Não dizemos qual é “melhor”: depende do que importa para você. A parcela confortável é só uma conta sua; não é análise de crédito.</div>
     </div>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-amort">Amortização antecipada</h2></summary>
   <section class="blk amsec" id="amortizacao" aria-labelledby="t-amort">
-    <div class="kicker">Amortização</div>
-    <h2 id="t-amort">Pagar antes pode poupar milhares de reais</h2>
     <p class="lead amlead">No começo do contrato, quase toda a parcela é juros. Quando você paga um valor a mais, a dívida em que os juros incidem diminui: você termina antes e paga menos. Veja quanto isso vale no seu cenário.</p>
-
     <div class="split amwhy">
       <div class="split-t">
         <h3 class="sub"><span class="n" aria-hidden="true">1</span>Os juros vêm primeiro</h3>
@@ -245,7 +248,6 @@ HOME_MAIN = """  <section class="hero">
         <div class="eixo"><span>Ano 1</span><span id="amort-ano-fim">Ano 15</span></div>
       </div>
     </div>
-
     <details class="amort amsim" id="det-amsim">
       <summary>Simular: pagar a mais todo mês ou amortizar de uma vez</summary>
     <div class="panel amx">
@@ -268,22 +270,18 @@ HOME_MAIN = """  <section class="hero">
       <div class="amcards" id="am-cartoes"></div>
       <p class="qtxt" id="am-texto"></p>
     </div>
-
     <div class="panel graf amtempo">
       <h3 class="sub"><span class="n" aria-hidden="true">3</span>O mesmo valor, em momentos diferentes</h3>
       <p class="amsub" id="am-tempo-txt"></p>
       <svg id="am-tempo" viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Gráfico: economia de juros conforme o momento da amortização única"></svg>
       <div class="eixo"><span>Logo no início</span><span id="am-tempo-fim">Ano 14</span></div>
     </div>
-
     <div class="amdicas">
       <div class="amd"><h4>Prazo ou parcela?</h4><p>Reduzir o prazo costuma poupar mais juros: as últimas parcelas somem. Reduzir a parcela dá folga no orçamento do mês. Escolha pelo que você precisa agora.</p></div>
       <div class="amd"><h4>Veja o que o contrato diz</h4><p>Pergunte como pedir a amortização, se há valor mínimo ou tarifa e se o abatimento reduz o prazo ou a parcela. O Código de Defesa do Consumidor (art. 52, § 2º) prevê a liquidação antecipada com redução proporcional dos juros; confirme como o seu contrato aplica.</p></div>
       <div class="amd"><h4>Compare com outro uso do dinheiro</h4><p>Amortizar equivale a render a taxa da dívida: <b id="am-taxa-aa">@@D_AM_TAXA@@</b> ao ano nesta simulação. Compare com o que o mesmo dinheiro renderia, já descontados impostos, e mantenha uma reserva de emergência antes de adiantar parcelas. Não é recomendação de investimento.</p></div>
     </div>
-
     </details>
-
     <details class="amort" id="det-amort">
       <summary>Ver a amortização ano a ano</summary>
       <div class="tw"><table id="tab-amort">
@@ -295,33 +293,27 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint" id="amort-nota">@@D_AMORT_NOTA@@</div>
     </details>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-cmp">Taxas e condições do crédito</h2></summary>
   <section class="blk" aria-labelledby="t-cmp">
-    <div class="kicker">Taxas</div>
-    <h2 id="t-cmp">Quanto cada tipo de crédito custa por mês</h2>
     <p class="lead">Com garantia, o juro mensal costuma ser bem menor que o de crédito sem garantia.</p>
     <div class="panel">@@COMPARACAO@@</div>
     <div class="note" id="nota-taxa"><b>E se a taxa for maior?</b> <span id="nota-taxa-texto">@@NOTA_TAXA@@</span></div>
   </section>
-
-  <section class="blk" aria-labelledby="t-cmpmod">
-    <div class="kicker">Comparativo</div>
-    <h2 id="t-cmpmod">O mesmo crédito em outras modalidades</h2>
-    <p class="lead" id="cm-lead">@@D_CM_LEAD@@</p>
-    <div class="panel cmpx">
-      <div class="cmleg"><span><s class="cr"></s>O que você recebe</span><span><s class="jr2"></s>Juros pagos até o fim</span></div>
-      <div class="cmrows" id="cm-linhas"></div>
-      <div class="cmgap">
-        <div class="gv num" id="cm-gap-v">@@D_CM_GAPV@@</div>
-        <p id="cm-gap">@@D_CM_GAP@@</p>
-      </div>
+  <section class="band fatos" aria-label="Condições divulgadas por um parceiro de crédito">
+    <div class="fatos-g">
+      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês + IPCA, a partir de</span></div>
+      <div><b class="num">@@FATO_LTV@@</b><span>do valor do imóvel, no máximo</span></div>
+      <div><b class="num">@@FATO_PRAZO@@</b><span>de prazo, no máximo</span></div>
+      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
     </div>
-    <div class="hint" id="cm-nota">@@D_CM_NOTA@@</div>
+    <p class="hint">Condições divulgadas por um parceiro de crédito. A taxa final e o limite saem da análise do pedido.</p>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-quitar">Troca de dívidas</h2></summary>
   <section class="band" aria-labelledby="t-quitar">
-    <div class="kicker">Dívida cara</div>
-    <h2 id="t-quitar">Tem uma dívida cara? Veja se vale trocar</h2>
     <p class="lead">A mesma dívida, no mesmo prazo do simulador, na taxa média do mercado e no Home Equity.</p>
     <div class="qgrid">
       <div class="panel quitar">
@@ -348,12 +340,12 @@ HOME_MAIN = """  <section class="hero">
     </div>
     <div class="hint">Conta de comparação: as duas dívidas têm a mesma duração. Cheque especial e rotativo não costumam durar tanto; o ponto é ver quanto o juro pesa por mês. A troca coloca o imóvel como garantia: <a href="/garantia-do-imovel">veja o que muda</a> e <a href="/custos-alem-dos-juros">os custos além dos juros</a>.</div>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-gar">Garantia do imóvel e documentos</h2></summary>
   <section class="blk" id="garantia" aria-labelledby="t-gar">
     <div class="split gar">
       <div class="split-t">
-        <div class="kicker">Garantia</div>
-        <h2 id="t-gar">Como funciona a garantia do imóvel</h2>
         <p class="lead">Entender isso antes ajuda a escolher uma parcela que caiba com folga.</p>
         <p class="hint"><a href="/garantia-do-imovel">Leia o guia completo sobre a garantia</a></p>
       </div>
@@ -364,10 +356,7 @@ HOME_MAIN = """  <section class="hero">
       </div>
     </div>
   </section>
-
   <section class="band" aria-labelledby="t-pede">
-    <div class="kicker">Documentos</div>
-    <h2 id="t-pede">O que o parceiro costuma pedir</h2>
     <p class="lead">Cada instituição tem a sua lista. Em geral, para Home Equity:</p>
     <div class="steps">
       <div class="st"><span class="sn" aria-hidden="true">01</span><h3>Sobre você</h3><ul><li>Documento e estado civil</li><li>Comprovante de renda ou extratos</li><li>Cônjuge ou sócios, se entrarem</li></ul></div>
@@ -375,15 +364,15 @@ HOME_MAIN = """  <section class="hero">
       <div class="st"><span class="sn" aria-hidden="true">03</span><h3>Etapas até receber</h3><ul><li>Análise de crédito</li><li>Avaliação e análise jurídica</li><li>Contrato e registro em cartório</li></ul></div>
     </div>
   </section>
+  </details>
 
   <section class="blk" aria-labelledby="t-guias">
-    <h2 id="t-guias">Entenda antes de decidir</h2>
+    <h2 id="t-guias">Guias</h2>
     <div class="cols3">@@CARTOES@@</div>
   </section>
 
   <section class="blk split faqs" aria-labelledby="t-faq">
     <div class="split-t">
-      <div class="kicker">Dúvidas</div>
       <h2 id="t-faq">Perguntas frequentes</h2>
     </div>
     <div class="faq">@@FAQ@@</div>

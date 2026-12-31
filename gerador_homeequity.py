@@ -36,7 +36,7 @@ LINK_PARCEIRO = "https://proposta.api.br/f/ffcdc9ea-0181-46ae-b12d-874844478349"
 MANIFESTO_PADRAO = os.path.join(AQUI, "dados", "datas_paginas.json")
 DATA_SENTINELA = datetime.date(2000, 1, 1)
 
-HOME_TITLE = "Home Equity: simule a parcela com seu imóvel em garantia"
+HOME_TITLE = "Empréstimo com garantia de imóvel: simulador Home Equity"
 HOME_DESC = ("Simule o Home Equity (crédito com imóvel em garantia): veja a parcela e o custo total estimados, até 60% do valor do imóvel e até 20 anos. "
              "Grátis e sem cadastro.")
 
@@ -374,7 +374,7 @@ def _cartoes_html():
     for pg in conteudo.PAGINAS:
         if not pg.get("cartao"):
             continue
-        saida += ('<a class="card" href="/' + pg["slug"] + '"><h3>' + pg["cartao"] + "</h3>" + pg["desc"] + '<span class="go">Ler →</span></a>')
+        saida += ('<a class="card" href="/' + pg["slug"] + '"><h3>' + pg["cartao"] + "</h3>" + '<span class="go">Ler →</span></a>')
     return saida
 
 
