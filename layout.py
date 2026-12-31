@@ -103,7 +103,7 @@ HOME_MAIN = """  <section class="hero">
         <div class="hint">O novo crédito quita esse saldo e o que sobra vai para você.</div>
       </div>
       <div class="f">
-        <label for="campo-receber">Quanto você quer receber <span>valor líquido</span></label>
+        <label for="campo-receber">Quanto você quer receber <span>valor do crédito</span></label>
         <div class="inp"><span class="pre">R$</span><input id="campo-receber" type="text" inputmode="numeric" autocomplete="off" value="250.000" class="num"></div>
         <input id="range-receber" type="range" aria-label="Quanto você quer receber, controle deslizante" min="30000" max="480000" step="5000" value="250000">
         <div class="slabel"><span id="min-receber">R$ 50 mil</span><span id="max-receber">R$ 480 mil</span></div>
@@ -125,7 +125,7 @@ HOME_MAIN = """  <section class="hero">
         <summary>Já tem uma proposta? Use a taxa dela</summary>
         <div class="oi">
           <label for="campo-taxa-prop">Taxa da proposta <span>% ao mês</span></label>
-          <div class="inp"><input id="campo-taxa-prop" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 1,09" class="num" aria-describedby="msg-taxa-prop"><em>% a.m.</em></div>
+          <div class="inp"><input id="campo-taxa-prop" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 1,12" class="num" aria-describedby="msg-taxa-prop"><em>% a.m.</em></div>
           <label class="ck" for="ck-taxa-ipca"><input type="checkbox" id="ck-taxa-ipca"> A taxa já inclui o IPCA</label>
           <div class="hint" id="msg-taxa-prop">Deixe em branco para usar a taxa de referência. Se a proposta diz “X% + IPCA”, digite só o X.</div>
         </div>
@@ -140,6 +140,7 @@ HOME_MAIN = """  <section class="hero">
           <div class="big num"><span id="r-parcela">@@D_PARCELA@@</span> <small>/mês</small></div>
           <div class="dim" id="r-sub">@@D_SUB@@</div>
           <div class="dim ult" id="r-ultima" hidden></div>
+          <div class="dim" id="r-custos">Sem IOF, avaliação do imóvel, registro nem seguros: a parcela da proposta tende a ser maior.</div>
           <hr class="sep">
           <div class="dim lab">Total estimado ao final</div>
           <div class="mid num" id="r-total">@@D_TOTAL@@</div>
@@ -195,7 +196,7 @@ HOME_MAIN = """  <section class="hero">
     <div class="kp"><span class="t">Cada R$ 1 de crédito custa</span><b class="num" id="k-juro1">—</b><small>de juros até o fim</small></div>
     <div class="kp"><span class="t">Taxa equivalente ao ano</span><b class="num" id="k-aa">—</b><small id="k-aa-s">para comparar com outras taxas</small></div>
   </div>
-  <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa do parceiro conferida em 18/11/2026.</p>
+  <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa do parceiro conferida em 31/12/2026.</p>
 
   <section class="blk" aria-labelledby="t-cmpmod">
     <h2 id="t-cmpmod">Comparação com outras modalidades</h2>
@@ -303,7 +304,7 @@ HOME_MAIN = """  <section class="hero">
   </section>
   <section class="band fatos" aria-label="Condições divulgadas por um parceiro de crédito">
     <div class="fatos-g">
-      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês + IPCA, a partir de</span></div>
+      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês + IPCA, do parceiro</span></div>
       <div><b class="num">@@FATO_LTV@@</b><span>do valor do imóvel, no máximo</span></div>
       <div><b class="num">@@FATO_PRAZO@@</b><span>de prazo, no máximo</span></div>
       <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
