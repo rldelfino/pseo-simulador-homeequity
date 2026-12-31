@@ -159,7 +159,7 @@ def rodar(nav, nome_nav, base, largura):
     confere(tag + "raio-x quando cabe", "abaixo" in pg.inner_text("#raio-texto").replace(chr(160), " "), pg.inner_text("#raio-texto"))
 
     # nota "e se a taxa for maior?"
-    confere(tag + "nota da taxa maior", "2,14%" in pg.inner_text("#nota-taxa-texto"), pg.inner_text("#nota-taxa-texto"))
+    confere(tag + "nota da taxa maior", conteudo.pct(conteudo._ref()["garantiaRealAm"]) in pg.inner_text("#nota-taxa-texto"), pg.inner_text("#nota-taxa-texto"))
 
     # confirmação e link do parceiro
     pg.click("#btn-cta")

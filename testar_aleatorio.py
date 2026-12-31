@@ -96,7 +96,7 @@ def invariantes(pg, passo, acao):
     # nota da taxa maior
     mm = re.search(r"seria de R\$\s?([\d.]+)", e["nota"])
     if mm:
-        rm = calculo.simular(im, rc, sa, an * 12, 0.0214, sis)
+        rm = calculo.simular(im, rc, sa, an * 12, conteudo._ref()["garantiaRealAm"] / 100, sis)
         confere(t + "nota taxa maior", abs(int(mm.group(1).replace(".", "")) - round(rm["parcela"])) <= 1, (mm.group(1), rm["parcela"]))
     # o endereço compartilhável reabre igual (depois do atraso do replaceState)
     return e
