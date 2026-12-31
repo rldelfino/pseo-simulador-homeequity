@@ -5,8 +5,15 @@
   <link href="https://homeequity.datalabglobal.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://homeequity.datalabglobal.com/" rel="alternate" type="text/html"/>
   <id>tag:homeequity.datalabglobal.com,2026:feed</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Datalab Global</name></author>
+  <entry>
+    <title>Atualização de 31/12/2026</title>
+    <link href="https://homeequity.datalabglobal.com/atualizacoes"/>
+    <id>tag:homeequity.datalabglobal.com,2026:atualizacao-2026-12-31-4</id>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary type="text">Taxa de referência do parceiro atualizada para 1,12% ao mês mais IPCA, a que a página principal do produto divulga hoje; a parcela estimada subiu um pouco.</summary>
+  </entry>
   <entry>
     <title>Taxas médias do Banco Central de novembro de 2026</title>
     <link href="https://homeequity.datalabglobal.com/taxas-de-referencia"/>

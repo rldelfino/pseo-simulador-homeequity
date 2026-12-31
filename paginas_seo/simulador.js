@@ -596,7 +596,7 @@
   // Faixa com três números: quando quita, quanto cada R$ 1 de crédito custa de juros e a taxa ao ano.
   function desenharFaixa(r, i, meses, semMargem) {
     $('k-aa').textContent = H.pct((Math.pow(1 + i, 12) - 1) * 100);
-    $('k-nota').textContent = 'IPCA de ' + H.ref.ipcaMes + ' (IBGE) e médias do Banco Central de ' + H.ref.garantiaRealMes + '. Estimativa, não é oferta. Taxa do parceiro conferida em 18/11/2026.';
+    $('k-nota').textContent = 'IPCA de ' + H.ref.ipcaMes + ' (IBGE) e médias do Banco Central de ' + H.ref.garantiaRealMes + '. Estimativa, não é oferta. Taxa do parceiro conferida em 31/12/2026.';
     if (semMargem) { $('k-quita').textContent = '—'; $('k-quita-s').textContent = ''; $('k-juro1').textContent = '—'; return; }
     var d = new Date();
     d.setMonth(d.getMonth() + meses + 2);
